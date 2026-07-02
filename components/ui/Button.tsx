@@ -14,29 +14,35 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const baseClass =
-    "inline-flex items-center justify-center rounded-xl font-medium transition-all duration-300 cursor-pointer focus:outline-none";
+    "inline-flex items-center justify-center rounded-xl font-medium transition-all duration-300 ease-out cursor-pointer focus:outline-none";
 
-  const variantClass =
-    variant === "primary"
-      ? "bg-[#a8bba3] text-white hover:opacity-90 hover:-translate-y-0.5"
-      : variant === "outline"
-        ? "border border-[#a8bba3] bg-transparent text-[#a8bba3] hover:bg-[#a8bba3] hover:text-white"
-        : variant === "ghost"
-          ? "bg-transparent text-[#6f8668] hover:bg-gray-100"
-          : "h-11 w-11 p-0 bg-transparent text-[#6f8668] hover:bg-gray-100";
+  const variantClasses = {
+    primary:
+      "bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)]",
 
-  const sizeClass =
-    variant === "icon"
-      ? ""
-      : size === "sm"
-        ? "px-4 py-2 text-sm"
-        : size === "lg"
-          ? "px-8 py-4 text-lg"
-          : "px-6 py-3 text-base";
+    outline:
+      "border border-[var(--color-border)] bg-transparent text-[var(--color-primary)] hover:bg-[var(--color-background)] hover:border-[var(--color-primary)]",
+
+    ghost:
+      "bg-transparent text-[var(--color-primary)] hover:bg-[var(--color-background)]",
+
+    icon: "",
+  };
+
+  const sizeClasses = {
+    sm: "h-10 px-5 text-sm",
+    md: "h-12 px-8 text-base",
+    lg: "h-14 px-10 text-lg",
+  };
 
   return (
     <button
-      className={`${baseClass} ${variantClass} ${sizeClass} ${className}`}
+      className={`
+        ${baseClass}
+        ${variantClasses[variant]}
+        ${variant !== "icon" ? sizeClasses[size] : ""}
+        ${className}
+      `}
       {...props}
     >
       {children}

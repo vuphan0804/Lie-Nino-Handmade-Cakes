@@ -1,73 +1,102 @@
 import Link from "next/link";
+import Image from "next/image";
 
 import Container from "@/components/ui/Container";
 
 export default function Footer() {
+  const footerLinkClasses = `
+  text-[var(--color-text)]
+  transition-colors
+  duration-300
+  ease-out
+
+  hover:text-[var(--color-primary)]
+`;
   return (
-    <footer className="border-t border-[var(--color-border)] bg-[#f8f7f2]">
+    <footer className="border-t border-[var(--color-border)] bg-white">
       <Container>
-        <div className="grid gap-12 py-16 md:grid-cols-3">
+        <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
-            <h2
-              className="mb-4 text-3xl text-[var(--color-heading)]"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              Lie Nino
-            </h2>
+            <Link href="/">
+              <Image
+                src="/cakes/logo-rmbg.png"
+                alt="Lie Nino Handmade Cakes"
+                width={170}
+                height={60}
+                className="h-auto w-auto"
+              />
+            </Link>
 
-            <p className="max-w-sm leading-7 text-[var(--color-text)]">
-              Handmade cakes crafted with love, natural ingredients and a touch
-              of elegance for every special moment.
+            <p className="mt-6 leading-7 text-[var(--color-text)]">
+              Handmade cakes crafted with natural ingredients for every special
+              celebration.
             </p>
           </div>
 
-          {/* Navigation */}
+          {/* Menu */}
           <div>
-            <h3 className="mb-4 text-lg font-semibold text-[var(--color-heading)]">
-              Navigation
-            </h3>
+            <h3 className="font-semibold text-[var(--color-heading)]">Menu</h3>
 
-            <ul className="space-y-3">
+            <ul className="mt-5 space-y-3">
               <li>
-                <Link href="/">Home</Link>
+                <Link href="/" className={footerLinkClasses}>
+                  Home
+                </Link>
               </li>
 
               <li>
-                <Link href="/cakes">Cakes</Link>
+                <Link href="/cakes" className={footerLinkClasses}>
+                  Cakes
+                </Link>
               </li>
 
               <li>
-                <Link href="/gallery">Gallery</Link>
+                <Link href="/gallery" className={footerLinkClasses}>
+                  Gallery
+                </Link>
               </li>
 
               <li>
-                <Link href="/about">About</Link>
+                <Link href="/about" className={footerLinkClasses}>
+                  About
+                </Link>
               </li>
 
               <li>
-                <Link href="/contact">Contact</Link>
+                <Link href="/contact" className={footerLinkClasses}>
+                  Contact
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h3 className="mb-4 text-lg font-semibold text-[var(--color-heading)]">
+            <h3 className="font-semibold text-[var(--color-heading)]">
               Contact
             </h3>
 
-            <div className="space-y-3 text-[var(--color-text)]">
-              <p>📍 Mannheim, Germany</p>
+            <ul className="mt-5 space-y-3 text-[var(--color-text)]">
+              <li>+49 xxx xxx xxxx</li>
+              <li>hello@lienino.com</li>
+              <li>Mannheim, Germany</li>
+            </ul>
+          </div>
 
-              <p>📧 hello@lienino.de</p>
+          {/* Social */}
+          <div>
+            <h3 className="font-semibold text-[var(--color-heading)]">
+              Follow Us
+            </h3>
 
-              <p>📞 +49 xxx xxx xxxx</p>
-            </div>
+            <p className="mt-5 text-[var(--color-text)]">
+              Follow our latest handmade creations on Instagram.
+            </p>
           </div>
         </div>
 
-        <div className="border-t border-[var(--color-border)] py-6 text-center text-sm text-gray-500">
+        <div className="border-t border-[var(--color-border)] py-6 text-center text-sm text-[var(--color-text)]">
           © {new Date().getFullYear()} Lie Nino Handmade Cakes. All rights
           reserved.
         </div>

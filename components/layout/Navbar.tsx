@@ -1,153 +1,164 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { Menu } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
-import { navigation } from "@/constants/navigation";
-import { Menu } from "lucide-react";
 import MobileMenu from "./MobileMenu";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-
-export default function Navbar() {
+import { navigation } from "@/constants/navigation";
+interface NavbarProps {
+  isScrolled: boolean;
+}
+export default function Navbar({ isScrolled }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+
   const pathname = usePathname();
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-    };
 
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
   return (
     <>
       <header
         className={`
-    fixed
-    top-0
-    left-0
-    z-50
-    w-full
+          fixed
+          left-0
+          z-40
+          w-full
 
-   ${
-     isScrolled
-       ? "border-b border-[var(--color-border)]"
-       : "border-b border-transparent"
-   }
+          transition-all
+          duration-300
+          ease-out
 
-    transition-all
-    duration-300
-    ease-out
+          ${isScrolled ? "top-0" : "top-9"}
 
-    ${
-      isScrolled
-        ? "bg-white/90 backdrop-blur-xl shadow-sm"
-        : "bg-white/75 backdrop-blur-md"
-    }
-  `}
+          ${
+            isScrolled
+              ? "border-b border-[var(--color-border)] bg-white/90 backdrop-blur-xl shadow-sm"
+              : "border-b border-transparent bg-white/75 backdrop-blur-md"
+          }
+        `}
       >
         <Container>
           <nav
             className={`
-    flex
-    items-center
-    justify-between
+              flex
+              items-center
 
-    transition-all
-    duration-300
-    ease-out
+              transition-all
+              duration-300
+              ease-out
 
-    ${isScrolled ? "h-[60px]" : "h-20"}
-  `}
+              ${isScrolled ? "h-14" : "h-18"}
+            `}
           >
-            {/* Brand */}
-            <Link href="/" className="shrink-0">
-              <h1
-                className="text-3xl text-[var(--color-heading)]"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                Lie Nino
-              </h1>
+            {/* Logo */}
+            <Link href="/" className="flex shrink-0 items-center">
+              <Image
+                src="/cakes/logo-rmbg.png"
+                alt="Lie Nino Handmade Cakes"
+                width={180}
+                height={60}
+                priority
+                className={`
+                  w-auto
+                  transition-all
+                  duration-300
+                  ease-out
+
+                  ${isScrolled ? "h-10" : "h-12"}
+                `}
+              />
             </Link>
 
             {/* Desktop Navigation */}
-            <ul className="hidden items-center gap-8 lg:flex">
-              {" "}
-              {navigation.map((item) => {
-                const isActive = pathname === item.href;
+            <div className="hidden flex-1 justify-center lg:flex">
+              <ul className="flex items-center gap-8">
+                {navigation.map((item) => {
+                  const isActive = pathname === item.href;
 
-                const linkClasses = `
-      group
-      relative
-      py-2
-      tracking-wide
-      text-[15px]
-      font-medium
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className={`
+                          group
+                          relative
+                          py-2
 
-      transition-colors
-      duration-300
+                          text-[15px]
+                          font-medium
+                          tracking-wide
 
-      ${
-        isActive
-          ? "text-[var(--color-primary)]"
-          : "text-[var(--color-text)] hover:text-[var(--color-primary)]"
-      }
-    `;
+                          transition-colors
+                          duration-300
 
-                const underlineClasses = `
-      absolute
-      left-1/2
-      bottom-0
+                          ${
+                            isActive
+                              ? "text-[var(--color-primary)]"
+                              : "text-[var(--color-text)] hover:text-[var(--color-primary)]"
+                          }
+                        `}
+                      >
+                        {item.label}
 
-      h-[2px]
-      w-6
+                        <span
+                          className={`
+                            absolute
+                            bottom-0
+                            left-1/2
 
-      -translate-x-1/2
-      rounded-full
+                            h-[2px]
+                            w-6
 
-      bg-[var(--color-primary)]
+                            -translate-x-1/2
+                            rounded-full
 
-      transition-all
-      duration-300
-      ease-out
+                            bg-[var(--color-primary)]
 
-      ${
-        isActive
-          ? "scale-x-100 opacity-100"
-          : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100"
-      }
-    `;
+                            transition-all
+                            duration-300
+                            ease-out
 
-                return (
-                  <li key={item.href}>
-                    <Link href={item.href} className={linkClasses}>
-                      {item.label}
-
-                      <span className={underlineClasses} />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-
-            {/* Desktop Button */}
-            <div className="hidden lg:block">
-              <Button size="sm">Order Now</Button>
+                            ${
+                              isActive
+                                ? "scale-x-100 opacity-100"
+                                : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100"
+                            }
+                          `}
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
 
-            {/* Mobile Menu Button */}
-            <Button
-              variant="icon"
-              onClick={() => setIsOpen(true)}
-              aria-label="Open Menu"
-              className="lg:hidden"
-            >
-              <Menu size={22} />
-            </Button>
+            {/* Right Actions */}
+            <div className="ml-auto flex items-center gap-3">
+              <Button
+                size="sm"
+                className={`
+                  transition-all
+                  duration-300
+
+                  ${isScrolled ? "px-4" : "px-5"}
+                `}
+              >
+                <span className="lg:hidden">Order</span>
+                <span className="hidden lg:inline">Order Now</span>
+              </Button>
+
+              <Button
+                variant="icon"
+                onClick={() => setIsOpen(true)}
+                aria-label="Open Menu"
+                className="lg:hidden"
+              >
+                <Menu size={22} />
+              </Button>
+            </div>
           </nav>
         </Container>
       </header>

@@ -1,7 +1,5 @@
-export interface GalleryImage {
+export interface GalleryItem {
   id: string;
-
   image: string;
-
   alt: string;
 }
